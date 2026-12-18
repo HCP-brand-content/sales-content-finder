@@ -342,11 +342,57 @@ details.acard[open]>summary::after{content:"Hide details ▴"}
    ============================================================ */
 const DATA_FALLBACK = [
   {
+    "id": "playbook_acadiana_profit",
+    "title": "Acadiana Comfort Systems Profit Playbook",
+    "url": "https://www.housecallpro.com/wp-content/uploads/2026/12/acadiana-comfort-systems-profit-playbook.pdf",
+    "type": "Playbook",
+    "need": ["pricing", "growth", "proof"],
+    "trade": "Mechanical",
+    "segment": "All",
+    "competitor": "",
+    "moment": "Profit / margin playbook",
+    "triggers": "acadiana; profit; margins; profitability; pricing; value; playbook; how to; hvac; electrical",
+    "why": "A profit playbook from Acadiana Comfort Systems, an approved Pro also featured in the Fortune piece. Strong for margin and value conversations.",
+    "proof": "",
+    "source": "Acadiana Comfort Systems",
+    "third": "",
+    "subject": "A profit playbook from an HVAC shop like yours",
+    "email": "Hi [First name],\n\nAcadiana Comfort Systems, an HVAC and electrical shop in Louisiana, put together a profit playbook on how they run their business on Housecall Pro.\n\nHere's the playbook:\n[link]\n\nIf protecting margin is on your mind heading into next year, reply here and I'll walk you through the parts that fit your shop.\n\nBest,\n[Your name]",
+    "sms": "Hey [First name], Acadiana Comfort Systems put together a profit playbook on how they run on Housecall Pro: [link]. If margins are on your mind for next year, reply and I'll map it to your shop.",
+    "cta": "Share as a profit/margin playbook; offer to map it to their business.",
+    "priority": "High",
+    "status": "Approved",
+    "useWhen": "Profit/margin or value conversation, especially mechanical trades. Acadiana is an approved Pro (also in the Fortune byline). Draft send copy \u2014 confirm against the playbook before heavy use."
+  },
+  {
+    "id": "playbook_delong_pricing",
+    "title": "DeLong and Sons Pricing Playbook",
+    "url": "https://www.housecallpro.com/wp-content/uploads/2026/12/delong-and-sons-pricing-playbook.pdf",
+    "type": "Playbook",
+    "need": ["pricing", "proof"],
+    "trade": "HVAC",
+    "segment": "All",
+    "competitor": "",
+    "moment": "Pricing playbook",
+    "triggers": "delong; pricing; price book; pricebook; value; cost; playbook; how to; hvac",
+    "why": "A pricing playbook from DeLong and Sons (who also have a case study in the library). Strong for pricing and value conversations.",
+    "proof": "",
+    "source": "DeLong and Sons",
+    "third": "",
+    "subject": "How an HVAC shop built its pricing",
+    "email": "Hi [First name],\n\nDeLong and Sons put together a pricing playbook on how they set and manage their prices on Housecall Pro.\n\nHere's the playbook:\n[link]\n\nIf you're reworking your pricing for next year, reply here and I'll walk through how it'd map to your price book.\n\nBest,\n[Your name]",
+    "sms": "Hey [First name], DeLong and Sons shared a pricing playbook on how they set prices on Housecall Pro: [link]. Reworking your pricing for next year? Reply and I'll map it to your price book.",
+    "cta": "Share as a pricing playbook; offer to map it to their price book.",
+    "priority": "High",
+    "status": "Approved",
+    "useWhen": "Pricing or value conversation for HVAC. DeLong is an approved Pro with an existing case study. Draft send copy \u2014 confirm against the playbook before heavy use."
+  },
+  {
     "id": "press_fortune_pricing_ai",
     "title": "Fortune: Pricing, margins & AI in the trades (Roland Ligtenberg)",
     "url": "https://fortune.com/2026/12/11/contractors-prices-margins-ai-home-services-housecall-pro/",
     "type": "Press",
-    "need": ["press", "ai", "value"],
+    "need": ["press", "ai", "pricing"],
     "trade": "All",
     "segment": "All",
     "competitor": "",
@@ -3039,6 +3085,7 @@ const NEEDS = [
   {id:"product",     label:"A fit for a product bundle"},
   {id:"ai",          label:"Has questions about AI"},
   {id:"growth",      label:"Focused on growth"},
+  {id:"pricing",     label:"Focused on pricing and profit"},
   {id:"operations",  label:"Ready to get off pen and paper"},
   {id:"proof",       label:"Wants proof from other Pros"},
   {id:"press",       label:"Wants outside validation"},
@@ -3297,7 +3344,7 @@ function assetUrl(a){ return (state.ctaMode==="postdemo" && a.urlNoRep) ? a.urlN
 // slices by bucket. Codes are fixed-length and non-prefixing so one bucket's search
 // never catches another. Bump the year suffix (SCF27, etc.) for future cohorts.
 const TRACK_TOKEN="SCF26";
-function trackBucket(a){ const t=(a.type||"").toLowerCase(); if(t==="press") return "PR"; if(t==="case study"||t==="testimonial") return "SP"; return "CN"; }
+function trackBucket(a){ const t=(a.type||"").toLowerCase(); if(t==="press") return "PR"; if(t==="case study"||t==="testimonial"||t==="playbook") return "SP"; return "CN"; }
 function taggedUrl(a){ const u=assetUrl(a); if(!u) return u; return u+(u.indexOf("?")>=0?"&":"?")+"utm_campaign="+TRACK_TOKEN+trackBucket(a); }
 // Swap the [link] token in a message for the real, tracking-tagged URL (or a note if pending).
 function linkFill(txt,a){ if(!txt) return txt; const v=a.linkPending?"(link still in review — send the message for now)":taggedUrl(a);
